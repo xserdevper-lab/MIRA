@@ -8,5 +8,9 @@ sealed interface MiraDestination {
     }
     data object Notes : MiraDestination { override val route: String = "notes" }
     data object NoteEditor : MiraDestination { override val route: String = "note-editor" }
+    data object Knowledge : MiraDestination { override val route: String = "knowledge" }
+    data object PdfImport : MiraDestination { override val route: String = "pdf-import" }
+    data object Documents : MiraDestination { override val route: String = "documents" }
+    data object Backup : MiraDestination { override val route: String = "backup" }
 }
 

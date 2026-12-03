@@ -33,6 +33,10 @@ import com.mira.android.feature.notes.NoteEditorScreen
 import com.mira.android.feature.notes.NoteListRoute
 import com.mira.android.feature.chat.ChatScreen
 import com.mira.android.feature.chat.ChatViewModel
+import com.mira.android.feature.knowledge.KnowledgeDrawer
+import com.mira.android.feature.knowledge.KnowledgeViewModel
+import com.mira.android.feature.knowledge.DocumentListScreen
+import com.mira.android.feature.pdf.PdfImportRoute
 import kotlinx.coroutines.launch
 
 @Composable
@@ -44,8 +48,12 @@ fun MiraApp(container: AppContainer) {
             startDestination = MiraDestination.Chat.route,
         ) {
             composable(MiraDestination.Chat.route) {
-                ChatShell(container, onNotes = { navController.navigate(MiraDestination.Notes.route) })
+                ChatShell(container, onNotes = { navController.navigate(MiraDestination.Knowledge.route) })
             }
+            composable(MiraDestination.Knowledge.route) { KnowledgeDrawer({navController.popBackStack()},{navController.navigate(MiraDestination.PdfImport.route)},{navController.navigate(MiraDestination.NoteEditor.route)},{navController.navigate(MiraDestination.Documents.route)},{navController.navigate(MiraDestination.Notes.route)},{navController.navigate(MiraDestination.Backup.route)}) }
+            composable(MiraDestination.PdfImport.route) { PdfImportRoute(container) { navController.popBackStack() } }
+            composable(MiraDestination.Documents.route) { val vm=remember{KnowledgeViewModel(container.knowledgeRepository)};val state by vm.state.collectAsState();DocumentListScreen(state.documents,{navController.popBackStack()},vm::delete) }
+            composable(MiraDestination.Backup.route) { androidx.compose.material3.Text("สำรองและกู้คืน — อยู่ในตั้งค่า") }
             composable(MiraDestination.Notes.route) {
                 NoteListRoute(container, { navController.popBackStack() }, { navController.navigate(MiraDestination.NoteEditor.route) }, { navController.navigate(MiraDestination.NoteEditor.route) })
             }
