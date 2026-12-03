@@ -1,0 +1,59 @@
+.composer {
+  margin: 0 12px calc(10px + env(safe-area-inset-bottom));
+  min-height: 112px;
+  padding: 14px 16px 12px;
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  grid-template-rows: 1fr 36px;
+  gap: 4px 8px;
+  background: #111;
+  border-radius: 22px;
+  box-shadow: 0 5px 0 #e8cfd3;
+}
+
+.composer input {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  width: 100%;
+  height: 44px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 17px;
+  outline: 0;
+}
+
+.composer input::placeholder { color: #8f8f8f; }
+.note-button {
+  grid-column: 1;
+  grid-row: 2;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+}
+.note-button svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.send-button {
+  grid-column: 3;
+  grid-row: 2;
+  align-self: center;
+  min-width: 68px;
+  height: 34px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 18px;
+  background: #fff;
+  color: #111;
+  font: 500 14px "Kanit", sans-serif;
+}
+.send-button:active, .note-button:active { transform: scale(.94); }
