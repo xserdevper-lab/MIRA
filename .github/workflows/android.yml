@@ -1,0 +1,31 @@
+name: Android CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v5
+      - name: Test, lint, and build
+        run: ./gradlew testDebugUnitTest lintDebug assembleDebug
+      - name: Collect APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk MIRA-debug.apk
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: MIRA-debug-apk-and-reports
+          path: |
+            MIRA-debug.apk
+            app/build/reports/
+            app/build/test-results/
+          if-no-files-found: error
