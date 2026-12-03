@@ -19,9 +19,8 @@
 <body>
   <main class="app-shell">
     <header class="topbar">
-      <button id="menuButton" class="icon-button" aria-label="เปิดเมนู"><span></span><span></span></button>
-      <strong>MIRA</strong>
-      <button id="settingsButton" class="icon-button gear" aria-label="ตั้งค่า">⚙</button>
+      <span></span>
+      <button id="moreButton" class="more-button" aria-label="เปิดเมนูและการตั้งค่า"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg></button>
     </header>
 
     <section id="messages" class="messages" aria-live="polite">
@@ -33,9 +32,9 @@
     </section>
 
     <form id="chatForm" class="composer">
-      <button type="button" id="noteButton" class="note-button" aria-label="เปลี่ยนเป็นโหมดบันทึก"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6.5 3.5h8l3 3v14h-11zM14.5 3.5v3h3M9.5 11h5M9.5 15h5"/></svg><span>บันทึก</span></button>
+      <button type="button" id="noteButton" class="note-button" aria-label="เพิ่มโน้ต"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
       <input id="question" autocomplete="off" placeholder="พิมพ์คำถาม..." aria-label="คำถาม">
-      <button class="send-button" aria-label="ส่งข้อความ">ส่ง</button>
+      <button class="send-button" aria-label="ส่งข้อความ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 8-16 8 3-8zM7 12h13"/></svg></button>
     </form>
   </main>
 
@@ -47,6 +46,7 @@
     <button data-action="library">ข้อมูลที่บันทึกไว้ <span id="docCount">0</span></button>
     <button data-action="backup">สำรองข้อมูล</button>
     <button data-action="restore">กู้คืนข้อมูล</button>
+    <button data-action="settings">วิธีใช้และเกี่ยวกับ MIRA</button>
     <button id="installButton" hidden>เพิ่ม MIRA ลงหน้าจอหลัก</button>
   </aside>
 
