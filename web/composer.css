@@ -23,7 +23,7 @@ html, body {
   min-height: 112px;
   padding: 14px 16px 12px;
   display: grid;
-  grid-template-columns: 36px 1fr auto;
+  grid-template-columns: 86px 1fr auto;
   grid-template-rows: 1fr 36px;
   gap: 4px 8px;
   background: #111;
@@ -48,11 +48,17 @@ html, body {
 .note-button {
   grid-column: 1;
   grid-row: 2;
-  width: 36px;
+  width: 86px;
   height: 36px;
   border: 0;
   background: transparent;
   color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 10px;
+  border-radius: 18px;
+  font: 400 14px "Kanit", sans-serif;
 }
 .note-button svg {
   width: 20px;
@@ -63,6 +69,8 @@ html, body {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+.note-button span { display: inline; }
+.composer.save-mode .note-button { background: #ff0034; }
 .send-button {
   grid-column: 3;
   grid-row: 2;
