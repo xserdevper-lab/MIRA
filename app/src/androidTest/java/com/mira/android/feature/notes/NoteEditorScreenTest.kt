@@ -6,7 +6,7 @@ import org.junit.Test
 class NoteEditorScreenTest {
     @get:Rule val composeRule = createComposeRule()
     @Test fun blank_content_cannot_be_saved() {
-        composeRule.setContent { NoteEditorScreen(onBack = {}, onSave = { _, _ -> }) }
+        composeRule.setContent { NoteEditorScreen(onBack = {}, onSave = {}) }
         composeRule.onNodeWithText("บันทึก").assertIsNotEnabled()
     }
 }

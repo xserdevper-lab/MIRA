@@ -7,4 +7,7 @@ data class NoteDraft(
     val title: String = "",
     val pinned: Boolean = false,
     val scheduledAt: Instant? = null,
+    val category: String = "",
+    val tags: String = "",
+    val status: String = "",
 )

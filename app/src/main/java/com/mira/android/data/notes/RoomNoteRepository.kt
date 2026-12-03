@@ -13,12 +13,12 @@ class RoomNoteRepository(private val dao: NoteDao) : NoteRepository {
     override suspend fun create(draft: NoteDraft): Long {
         val now = System.currentTimeMillis()
         val title = draft.title.ifBlank { draft.content.lineSequence().first().take(48) }
-        return dao.insert(NoteEntity(title = title, body = draft.content, pinned = draft.pinned, createdAt = now, updatedAt = now))
+        return dao.insert(NoteEntity(title = title, body = draft.content, pinned = draft.pinned, createdAt = now, updatedAt = now, category=draft.category, tags=draft.tags, status=draft.status, scheduledAt=draft.scheduledAt?.toEpochMilli()))
     }
     override suspend fun update(note: Note) = dao.update(note.toEntity())
     override suspend fun delete(id: Long) = dao.delete(id)
     override suspend fun setPinned(id: Long, pinned: Boolean) = dao.setPinned(id, pinned, System.currentTimeMillis())
 }
 
-private fun NoteEntity.toDomain() = Note(id, title, body, pinned, createdAt, updatedAt)
-private fun Note.toEntity() = NoteEntity(id, title, body, pinned, createdAt, updatedAt)
+private fun NoteEntity.toDomain() = Note(id, title, body, pinned, createdAt, updatedAt, category, tags, status, scheduledAt)
+private fun Note.toEntity() = NoteEntity(id=id,title=title,body=body,pinned=pinned,createdAt=createdAt,updatedAt=updatedAt,category=category,tags=tags,status=status,scheduledAt=scheduledAt)

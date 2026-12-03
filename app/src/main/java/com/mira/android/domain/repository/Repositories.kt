@@ -13,6 +13,7 @@ interface NoteRepository {
 }
 interface KnowledgeRepository {
     fun observeDocuments(): Flow<List<KnowledgeDocument>>
+    suspend fun findDocumentByFingerprint(fingerprint: String): KnowledgeDocument?
     suspend fun commitImport(draft: PdfImportDraft, duplicatePolicy: DuplicatePolicy): Long
     suspend fun deleteDocument(id: Long)
     suspend fun upsertEntry(entry: KnowledgeEntry): Long

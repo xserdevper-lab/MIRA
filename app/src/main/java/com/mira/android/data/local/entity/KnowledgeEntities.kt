@@ -13,4 +13,4 @@ data class KnowledgeChunkEntity(@PrimaryKey(autoGenerate = true) @ColumnInfo(nam
 data class KnowledgeChunkFtsEntity(@PrimaryKey @ColumnInfo(name = "rowid") val rowId: Long, val displayText: String, val normalizedText: String)
 
 @Entity(tableName = "knowledge_entries")
-data class KnowledgeEntryEntity(@PrimaryKey(autoGenerate = true) val id: Long = 0, val title: String, val body: String, val normalizedText: String, val updatedAt: Long, val sourceType: String = "KNOWLEDGE_ENTRY")
+data class KnowledgeEntryEntity(@PrimaryKey(autoGenerate = true) val id: Long = 0, val title: String, val body: String, val normalizedText: String, val updatedAt: Long, val sourceType: String = "KNOWLEDGE_ENTRY", val category:String="", val code:String="", val meaning:String="", val program:String="", val tableName:String="", val location:String="", val notes:String="", val provenance:String="MANUAL", val userEdited:Boolean=true)

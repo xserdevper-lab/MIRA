@@ -26,16 +26,19 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import androidx.navigation.NavType
 import com.mira.android.AppContainer
 import com.mira.android.core.design.MiraTheme
-import com.mira.android.domain.model.NoteDraft
-import com.mira.android.feature.notes.NoteEditorScreen
+import com.mira.android.feature.notes.NoteEditorRoute
 import com.mira.android.feature.notes.NoteListRoute
 import com.mira.android.feature.chat.ChatScreen
 import com.mira.android.feature.chat.ChatViewModel
 import com.mira.android.feature.knowledge.KnowledgeDrawer
 import com.mira.android.feature.knowledge.KnowledgeViewModel
 import com.mira.android.feature.knowledge.DocumentListScreen
+import com.mira.android.feature.knowledge.KnowledgeEntryEditorScreen
+import com.mira.android.domain.model.KnowledgeEntry
 import com.mira.android.feature.pdf.PdfImportRoute
 import com.mira.android.feature.settings.SettingsScreen
 import com.mira.android.feature.settings.SettingsViewModel
@@ -53,20 +56,16 @@ fun MiraApp(container: AppContainer) {
             composable(MiraDestination.Chat.route) {
                 ChatShell(container, onNotes = { navController.navigate(MiraDestination.Knowledge.route) }, onSettings = { navController.navigate(MiraDestination.Settings.route) })
             }
-            composable(MiraDestination.Knowledge.route) { KnowledgeDrawer({navController.popBackStack()},{navController.navigate(MiraDestination.PdfImport.route)},{navController.navigate(MiraDestination.NoteEditor.route)},{navController.navigate(MiraDestination.Documents.route)},{navController.navigate(MiraDestination.Notes.route)},{navController.navigate(MiraDestination.Backup.route)}) }
+            composable(MiraDestination.Knowledge.route) { KnowledgeDrawer({navController.popBackStack()},{navController.navigate(MiraDestination.PdfImport.route)},{navController.navigate(MiraDestination.NoteEditor.createRoute(0))},{navController.navigate(MiraDestination.KnowledgeEntry.route)},{navController.navigate(MiraDestination.Documents.route)},{navController.navigate(MiraDestination.Notes.route)},{navController.navigate(MiraDestination.Backup.route)}) }
+            composable(MiraDestination.KnowledgeEntry.route) { val scope=rememberCoroutineScope();KnowledgeEntryEditorScreen{state->scope.launch{val normalized=listOf(state.code,state.meaning,state.program,state.table,state.location,state.notes).joinToString(" ").lowercase();container.knowledgeRepository.upsertEntry(KnowledgeEntry(title=state.code.ifBlank{state.meaning.take(48)},body=listOf(state.meaning,state.program,state.table,state.location,state.notes).filter{it.isNotBlank()}.joinToString("\n"),normalizedText=normalized,updatedAt=System.currentTimeMillis(),category=state.category,code=state.code,meaning=state.meaning,program=state.program,tableName=state.table,location=state.location,notes=state.notes));navController.popBackStack()}} }
             composable(MiraDestination.PdfImport.route) { PdfImportRoute(container) { navController.popBackStack() } }
             composable(MiraDestination.Documents.route) { val vm=remember{KnowledgeViewModel(container.knowledgeRepository)};val state by vm.state.collectAsState();DocumentListScreen(state.documents,{navController.popBackStack()},vm::delete) }
             composable(MiraDestination.Backup.route) { BackupRestoreRoute(container) { navController.popBackStack() } }
             composable(MiraDestination.Settings.route) { val vm=remember{SettingsViewModel(container.settingsRepository)};val state by vm.state.collectAsState();SettingsScreen(state,{navController.popBackStack()},vm::setAiEnabled,vm::saveKey) }
             composable(MiraDestination.Notes.route) {
-                NoteListRoute(container, { navController.popBackStack() }, { navController.navigate(MiraDestination.NoteEditor.route) }, { navController.navigate(MiraDestination.NoteEditor.route) })
+                NoteListRoute(container, { navController.popBackStack() }, { navController.navigate(MiraDestination.NoteEditor.createRoute(0)) }, { navController.navigate(MiraDestination.NoteEditor.createRoute(it)) })
             }
-            composable(MiraDestination.NoteEditor.route) {
-                val scope = rememberCoroutineScope()
-                NoteEditorScreen(onBack = { navController.popBackStack() }, onSave = { title, content ->
-                    scope.launch { container.noteRepository.create(NoteDraft(content, title)); navController.popBackStack() }
-                })
-            }
+            composable(MiraDestination.NoteEditor.route, arguments=listOf(navArgument("noteId"){type=NavType.LongType})) { entry -> NoteEditorRoute(container,entry.arguments?.getLong("noteId")?:0L){navController.popBackStack()} }
         }
     }
 }
