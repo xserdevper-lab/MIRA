@@ -9,11 +9,13 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
@@ -25,6 +27,10 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.mira.android.AppContainer
 import com.mira.android.core.design.MiraTheme
+import com.mira.android.domain.model.NoteDraft
+import com.mira.android.feature.notes.NoteEditorScreen
+import com.mira.android.feature.notes.NoteListRoute
+import kotlinx.coroutines.launch
 
 @Composable
 fun MiraApp(container: AppContainer) {
@@ -35,7 +41,16 @@ fun MiraApp(container: AppContainer) {
             startDestination = MiraDestination.Chat.route,
         ) {
             composable(MiraDestination.Chat.route) {
-                ChatShell(container)
+                ChatShell(container, onNotes = { navController.navigate(MiraDestination.Notes.route) })
+            }
+            composable(MiraDestination.Notes.route) {
+                NoteListRoute(container, { navController.popBackStack() }, { navController.navigate(MiraDestination.NoteEditor.route) }, { navController.navigate(MiraDestination.NoteEditor.route) })
+            }
+            composable(MiraDestination.NoteEditor.route) {
+                val scope = rememberCoroutineScope()
+                NoteEditorScreen(onBack = { navController.popBackStack() }, onSave = { title, content ->
+                    scope.launch { container.noteRepository.create(NoteDraft(content, title)); navController.popBackStack() }
+                })
             }
         }
     }
@@ -43,11 +58,11 @@ fun MiraApp(container: AppContainer) {
 
 @Composable
 @OptIn(ExperimentalMaterial3Api::class)
-private fun ChatShell(container: AppContainer) {
+private fun ChatShell(container: AppContainer, onNotes: () -> Unit) {
     var message by remember { mutableStateOf("") }
     Scaffold(
         topBar = {
-            TopAppBar(title = { Text(text = "MIRA", fontWeight = FontWeight.SemiBold) })
+            TopAppBar(title = { Text(text = "MIRA", fontWeight = FontWeight.SemiBold) }, navigationIcon = { TextButton(onClick = onNotes) { Text("☰") } })
         },
     ) { padding ->
         Column(

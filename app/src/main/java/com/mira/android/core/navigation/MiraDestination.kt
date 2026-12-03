@@ -6,5 +6,7 @@ sealed interface MiraDestination {
     data object Chat : MiraDestination {
         override val route: String = "chat"
     }
+    data object Notes : MiraDestination { override val route: String = "notes" }
+    data object NoteEditor : MiraDestination { override val route: String = "note-editor" }
 }
 
