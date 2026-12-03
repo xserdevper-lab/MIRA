@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>MIRA</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <button id="menuButton" class="icon-button" aria-label="เปิดเมนู"><span></span><span></span></button>
+      <strong>MIRA</strong>
+      <button id="settingsButton" class="icon-button gear" aria-label="ตั้งค่า">⚙</button>
+    </header>
+
+    <section id="messages" class="messages" aria-live="polite">
+      <article class="welcome">
+        <span class="mark">M</span>
+        <h1>ถาม MIRA ได้เลย</h1>
+        <p>คำตอบจะค้นจาก PDF และโน้ตที่บันทึกไว้ในอุปกรณ์นี้</p>
+      </article>
+    </section>
+
+    <form id="chatForm" class="composer">
+      <button type="button" id="addButton" class="add-button" aria-label="เพิ่มข้อมูล">+</button>
+      <input id="question" autocomplete="off" placeholder="พิมพ์คำถาม..." aria-label="คำถาม">
+      <button class="send-button" aria-label="ส่งข้อความ">↑</button>
+    </form>
+  </main>
+
+  <div id="scrim" class="scrim" hidden></div>
+  <aside id="drawer" class="drawer" aria-hidden="true">
+    <div class="drawer-head"><span class="mark">M</span><strong>องค์ความรู้</strong></div>
+    <button data-action="pdf">เพิ่มไฟล์ PDF</button>
+    <button data-action="note">เพิ่มโน้ต</button>
+    <button data-action="library">ข้อมูลที่บันทึกไว้ <span id="docCount">0</span></button>
+    <button data-action="backup">สำรองข้อมูล</button>
+    <button data-action="restore">กู้คืนข้อมูล</button>
+    <button id="installButton" hidden>เพิ่ม MIRA ลงหน้าจอหลัก</button>
+  </aside>
+
+  <dialog id="noteDialog">
+    <form id="noteForm" method="dialog">
+      <h2>เพิ่มโน้ต</h2>
+      <input id="noteTitle" placeholder="หัวข้อ" required>
+      <textarea id="noteBody" placeholder="รายละเอียด" required></textarea>
+      <div class="dialog-actions"><button value="cancel">ยกเลิก</button><button class="primary" value="default">บันทึก</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="libraryDialog">
+    <div class="dialog-page"><header><h2>ข้อมูลที่บันทึกไว้</h2><button data-close>ปิด</button></header><div id="libraryList"></div></div>
+  </dialog>
+
+  <dialog id="settingsDialog">
+    <div class="dialog-page"><header><h2>เกี่ยวกับ MIRA</h2><button data-close>ปิด</button></header>
+      <p>MIRA ค้นหาคำตอบจาก PDF และโน้ตของคุณ ข้อมูลถูกเก็บในเบราว์เซอร์ของอุปกรณ์นี้</p>
+      <p>PDF สแกนจะใช้ OCR ภาษาไทยและอังกฤษ การอ่านครั้งแรกต้องเชื่อมต่ออินเทอร์เน็ตเพื่อโหลดโมเดล OCR</p>
+      <p><strong>วิธีติดตั้ง:</strong> เปิดเมนู Chrome แล้วเลือก “เพิ่มลงในหน้าจอหลัก”</p>
+    </div>
+  </dialog>
+
+  <dialog id="progressDialog"><div class="progress-card"><div class="spinner"></div><strong id="progressTitle">กำลังอ่าน PDF</strong><p id="progressText">กำลังเตรียมไฟล์...</p></div></dialog>
+  <input id="pdfInput" type="file" accept="application/pdf" multiple hidden>
+  <input id="restoreInput" type="file" accept="application/json" hidden>
+</body>
+</html>
