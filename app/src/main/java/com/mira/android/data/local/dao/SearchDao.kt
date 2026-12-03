@@ -1,8 +1,12 @@
 package com.mira.android.data.local.dao
 import androidx.room.*
-data class ChunkSearchRow(val id: Long, val documentId: Long, val title: String, val snippet: String)
+data class SearchCandidateRow(val id:Long,val sourceType:String,val title:String,val snippet:String,val matchedText:String,val documentId:Long?)
 @Dao interface SearchDao {
-    @Query("SELECT COUNT(*) FROM knowledge_chunks_fts f JOIN knowledge_chunks c ON c.rowid = f.rowid WHERE c.documentId = :documentId") suspend fun ftsCountForDocument(documentId: Long): Int
-    @Query("SELECT c.rowid AS id, c.documentId, d.displayName AS title, c.displayText AS snippet FROM knowledge_chunks_fts f JOIN knowledge_chunks c ON c.rowid = f.rowid JOIN knowledge_documents d ON d.id = c.documentId WHERE knowledge_chunks_fts MATCH :query LIMIT :limit")
-    suspend fun searchChunks(query: String, limit: Int): List<ChunkSearchRow>
+ @Query("SELECT COUNT(*) FROM knowledge_chunks_fts f JOIN knowledge_chunks c ON c.rowid=f.rowid WHERE c.documentId=:documentId") suspend fun ftsCountForDocument(documentId:Long):Int
+ @Query("""SELECT c.rowid AS id,'PDF_CHUNK' AS sourceType,d.displayName AS title,c.displayText AS snippet,c.normalizedText AS matchedText,c.documentId AS documentId FROM knowledge_chunks c JOIN knowledge_documents d ON d.id=c.documentId WHERE c.normalizedText LIKE :pattern
+ UNION ALL SELECT id,'KNOWLEDGE_ENTRY',title,body,normalizedText,NULL FROM knowledge_entries WHERE normalizedText LIKE :pattern
+ UNION ALL SELECT id,'NOTE',title,body,lower(title||' '||body),NULL FROM notes WHERE lower(title||' '||body) LIKE :pattern LIMIT :limit""") suspend fun likeCandidates(pattern:String,limit:Int):List<SearchCandidateRow>
+ @Query("""SELECT c.rowid AS id,'PDF_CHUNK' AS sourceType,d.displayName AS title,c.displayText AS snippet,c.normalizedText AS matchedText,c.documentId AS documentId FROM knowledge_chunks c JOIN knowledge_documents d ON d.id=c.documentId
+ UNION ALL SELECT id,'KNOWLEDGE_ENTRY',title,body,normalizedText,NULL FROM knowledge_entries
+ UNION ALL SELECT id,'NOTE',title,body,lower(title||' '||body),NULL FROM notes LIMIT :limit""") suspend fun boundedCandidates(limit:Int):List<SearchCandidateRow>
 }
