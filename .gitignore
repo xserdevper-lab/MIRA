@@ -1,0 +1,17 @@
+.gradle/
+.idea/
+local.properties
+**/build/
+*.apk
+*.aab
+*.jks
+*.keystore
+*.db
+*.db-shm
+*.db-wal
+*.mira-backup
+.superpowers/
+captures/
+externalNativeBuild/
+.cxx/
+
