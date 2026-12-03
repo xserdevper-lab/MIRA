@@ -1,0 +1,4 @@
+-keep class com.tom_roush.pdfbox.** { *; }
+-dontwarn org.bouncycastle.**
+-keepattributes *Annotation*,Signature
+-keep,includedescriptorclasses class com.mira.android.feature.backup.**$$serializer { *; }
