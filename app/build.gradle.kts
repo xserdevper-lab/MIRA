@@ -59,6 +59,7 @@ dependencies {
     implementation(libs.pdfbox.android)
     implementation(platform(libs.okhttp.bom))
     implementation(libs.okhttp)
+    implementation(libs.kotlinx.serialization.json)
     ksp(libs.androidx.room.compiler)
 
     testImplementation(libs.junit4)

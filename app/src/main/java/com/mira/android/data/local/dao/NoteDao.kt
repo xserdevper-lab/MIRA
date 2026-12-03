@@ -9,4 +9,7 @@ import kotlinx.coroutines.flow.Flow
     @Update suspend fun update(note: NoteEntity)
     @Query("DELETE FROM notes WHERE id = :id") suspend fun delete(id: Long)
     @Query("UPDATE notes SET pinned = :pinned, updatedAt = :updatedAt WHERE id = :id") suspend fun setPinned(id: Long, pinned: Boolean, updatedAt: Long)
+    @Query("SELECT * FROM notes") suspend fun allOnce(): List<NoteEntity>
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun restore(items: List<NoteEntity>)
+    @Query("DELETE FROM notes") suspend fun clear()
 }

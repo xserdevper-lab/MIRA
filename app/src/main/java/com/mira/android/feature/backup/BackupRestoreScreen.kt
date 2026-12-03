@@ -1,0 +1,11 @@
+package com.mira.android.feature.backup
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.mira.android.AppContainer
+@OptIn(ExperimentalMaterial3Api::class) @Composable fun BackupRestoreRoute(container:AppContainer,onBack:()->Unit){val vm=remember{BackupViewModel(container.backupRepository,container.applicationContext.contentResolver)};val state by vm.state.collectAsState();val create=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")){it?.let(vm::export)};var chosen by remember{mutableStateOf<android.net.Uri?>(null)};val open=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()){chosen=it};BackupRestoreScreen(state,onBack,{create.launch("MIRA-backup.json")},{open.launch(arrayOf("application/json","application/octet-stream"))});chosen?.let{uri->AlertDialog(onDismissRequest={chosen=null},title={Text("วิธีกู้คืน")},text={Text("รวมข้อมูลจะเก็บข้อมูลเดิมไว้ ส่วนแทนที่ทั้งหมดจะลบข้อมูลเดิมก่อน")},dismissButton={TextButton(onClick={vm.restore(uri,RestoreMode.MERGE);chosen=null}){Text("รวมข้อมูล")}},confirmButton={Button(onClick={vm.restore(uri,RestoreMode.REPLACE);chosen=null}){Text("แทนที่ทั้งหมด")}})}}
+@OptIn(ExperimentalMaterial3Api::class) @Composable fun BackupRestoreScreen(state:BackupUiState,onBack:()->Unit,onExport:()->Unit,onRestore:()->Unit){Scaffold(topBar={TopAppBar(title={Text("สำรองและกู้คืน")},navigationIcon={TextButton(onClick=onBack){Text("‹ กลับ")}})}){pad->Column(Modifier.fillMaxSize().padding(pad).padding(18.dp),verticalArrangement=Arrangement.spacedBy(14.dp)){Text("ไฟล์สำรองประกอบด้วย PDF ที่แปลงเป็นข้อความ โน้ต ข้อมูลที่เพิ่มเอง และประวัติแชต");Text("API key จะไม่ถูกใส่ในไฟล์สำรอง",color=MaterialTheme.colorScheme.primary);Button(onClick=onExport,enabled=!state.busy,modifier=Modifier.fillMaxWidth()){Text("สร้างไฟล์สำรอง")};OutlinedButton(onClick=onRestore,enabled=!state.busy,modifier=Modifier.fillMaxWidth()){Text("เลือกไฟล์เพื่อกู้คืน")};if(state.message.isNotBlank())Text(state.message)}}}

@@ -10,6 +10,7 @@ import com.mira.android.feature.chat.ChatOrchestrator
 import com.mira.android.feature.settings.KeystoreApiKeyStore
 import com.mira.android.feature.settings.SettingsRepository
 import com.mira.android.feature.ai.OpenAiCompatibleClient
+import com.mira.android.feature.backup.BackupRepository
 
 class AppContainer(context: Context) {
     val applicationContext: Context = context.applicationContext
@@ -21,5 +22,6 @@ class AppContainer(context: Context) {
     val settingsRepository by lazy { SettingsRepository(applicationContext, KeystoreApiKeyStore(applicationContext)) }
     val aiClient by lazy { OpenAiCompatibleClient(apiKey = { settingsRepository.keyStore.read() }) }
     val chatOrchestrator by lazy { ChatOrchestrator(searchRepository, noteRepository, chatHistoryRepository, aiClient) { settingsRepository.aiEnabled() } }
+    val backupRepository by lazy { BackupRepository(database) }
 }
 

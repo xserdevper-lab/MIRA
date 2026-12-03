@@ -39,6 +39,7 @@ import com.mira.android.feature.knowledge.DocumentListScreen
 import com.mira.android.feature.pdf.PdfImportRoute
 import com.mira.android.feature.settings.SettingsScreen
 import com.mira.android.feature.settings.SettingsViewModel
+import com.mira.android.feature.backup.BackupRestoreRoute
 import kotlinx.coroutines.launch
 
 @Composable
@@ -55,7 +56,7 @@ fun MiraApp(container: AppContainer) {
             composable(MiraDestination.Knowledge.route) { KnowledgeDrawer({navController.popBackStack()},{navController.navigate(MiraDestination.PdfImport.route)},{navController.navigate(MiraDestination.NoteEditor.route)},{navController.navigate(MiraDestination.Documents.route)},{navController.navigate(MiraDestination.Notes.route)},{navController.navigate(MiraDestination.Backup.route)}) }
             composable(MiraDestination.PdfImport.route) { PdfImportRoute(container) { navController.popBackStack() } }
             composable(MiraDestination.Documents.route) { val vm=remember{KnowledgeViewModel(container.knowledgeRepository)};val state by vm.state.collectAsState();DocumentListScreen(state.documents,{navController.popBackStack()},vm::delete) }
-            composable(MiraDestination.Backup.route) { androidx.compose.material3.Text("สำรองและกู้คืน — อยู่ในตั้งค่า") }
+            composable(MiraDestination.Backup.route) { BackupRestoreRoute(container) { navController.popBackStack() } }
             composable(MiraDestination.Settings.route) { val vm=remember{SettingsViewModel(container.settingsRepository)};val state by vm.state.collectAsState();SettingsScreen(state,{navController.popBackStack()},vm::setAiEnabled,vm::saveKey) }
             composable(MiraDestination.Notes.route) {
                 NoteListRoute(container, { navController.popBackStack() }, { navController.navigate(MiraDestination.NoteEditor.route) }, { navController.navigate(MiraDestination.NoteEditor.route) })
