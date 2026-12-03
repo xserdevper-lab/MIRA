@@ -12,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -30,6 +31,8 @@ import com.mira.android.core.design.MiraTheme
 import com.mira.android.domain.model.NoteDraft
 import com.mira.android.feature.notes.NoteEditorScreen
 import com.mira.android.feature.notes.NoteListRoute
+import com.mira.android.feature.chat.ChatScreen
+import com.mira.android.feature.chat.ChatViewModel
 import kotlinx.coroutines.launch
 
 @Composable
@@ -57,32 +60,9 @@ fun MiraApp(container: AppContainer) {
 }
 
 @Composable
-@OptIn(ExperimentalMaterial3Api::class)
 private fun ChatShell(container: AppContainer, onNotes: () -> Unit) {
-    var message by remember { mutableStateOf("") }
-    Scaffold(
-        topBar = {
-            TopAppBar(title = { Text(text = "MIRA", fontWeight = FontWeight.SemiBold) }, navigationIcon = { TextButton(onClick = onNotes) { Text("☰") } })
-        },
-    ) { padding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-                .padding(16.dp),
-            verticalArrangement = Arrangement.Bottom,
-        ) {
-            OutlinedTextField(
-                value = message,
-                onValueChange = { message = it },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .semantics { contentDescription = "ข้อความ" },
-                placeholder = { Text("ถาม หรือบอกให้ MIRA จำ...") },
-            )
-        }
-    }
-    @Suppress("UNUSED_VARIABLE")
-    val appContext = container.applicationContext
+    val viewModel = remember { ChatViewModel(container.chatOrchestrator, container.chatHistoryRepository) }
+    val state by viewModel.state.collectAsState()
+    ChatScreen(state, viewModel::send, onNotes, {}, viewModel::confirmNote, viewModel::cancelNote)
 }
 
