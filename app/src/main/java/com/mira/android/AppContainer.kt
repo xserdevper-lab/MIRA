@@ -7,6 +7,9 @@ import com.mira.android.data.knowledge.RoomKnowledgeRepository
 import com.mira.android.data.search.RoomSearchRepository
 import com.mira.android.data.chat.RoomChatHistoryRepository
 import com.mira.android.feature.chat.ChatOrchestrator
+import com.mira.android.feature.settings.KeystoreApiKeyStore
+import com.mira.android.feature.settings.SettingsRepository
+import com.mira.android.feature.ai.OpenAiCompatibleClient
 
 class AppContainer(context: Context) {
     val applicationContext: Context = context.applicationContext
@@ -15,6 +18,8 @@ class AppContainer(context: Context) {
     val knowledgeRepository by lazy { RoomKnowledgeRepository(database) }
     val searchRepository by lazy { RoomSearchRepository(database.searchDao()) }
     val chatHistoryRepository by lazy { RoomChatHistoryRepository(database.chatMessageDao()) }
-    val chatOrchestrator by lazy { ChatOrchestrator(searchRepository, noteRepository, chatHistoryRepository) }
+    val settingsRepository by lazy { SettingsRepository(applicationContext, KeystoreApiKeyStore(applicationContext)) }
+    val aiClient by lazy { OpenAiCompatibleClient(apiKey = { settingsRepository.keyStore.read() }) }
+    val chatOrchestrator by lazy { ChatOrchestrator(searchRepository, noteRepository, chatHistoryRepository, aiClient) { settingsRepository.aiEnabled() } }
 }
 

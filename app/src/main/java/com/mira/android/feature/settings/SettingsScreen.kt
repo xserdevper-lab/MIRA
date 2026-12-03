@@ -1,0 +1,8 @@
+package com.mira.android.feature.settings
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.unit.dp
+@OptIn(ExperimentalMaterial3Api::class) @Composable fun SettingsScreen(state:SettingsState,onBack:()->Unit,onToggleAi:(Boolean)->Unit,onSaveKey:(String)->Unit){var key by remember{mutableStateOf("")};Scaffold(topBar={TopAppBar(title={Text("ตั้งค่า")},navigationIcon={TextButton(onClick=onBack){Text("‹ กลับ")}})}){pad->Column(Modifier.fillMaxSize().padding(pad).padding(18.dp),verticalArrangement=Arrangement.spacedBy(14.dp)){Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){Column{Text("AI (ตัวเลือก)");Text("ปิดไว้ก็ใช้งานค้นหาในเครื่องได้",style=MaterialTheme.typography.bodySmall)};Switch(state.aiEnabled,onToggleAi)};if(state.aiEnabled){OutlinedTextField(key,{key=it},Modifier.fillMaxWidth(),label={Text("API key")},visualTransformation=PasswordVisualTransformation());Button(onClick={onSaveKey(key);key=""},enabled=key.isNotBlank()){Text(if(state.keySaved)"บันทึกแล้ว" else "บันทึก key")}};HorizontalDivider();Text("วิธีใช้",style=MaterialTheme.typography.titleMedium);Text("เพิ่ม PDF จากเมนูซ้าย แล้วถาม MIRA ด้วยชื่อฟิลด์ ตาราง รหัส หรือตำแหน่งเครื่อง\nพิมพ์ “จำไว้ว่า…” เพื่อสร้างโน้ต");Text("เกี่ยวกับ MIRA",style=MaterialTheme.typography.titleMedium);Text("MIRA คือผู้ช่วยความรู้ส่วนตัวบน Android");Surface(color=MaterialTheme.colorScheme.surfaceVariant,shape=MaterialTheme.shapes.large){Text("ข้อมูลจะถูกเก็บไว้ในมือถือ และใช้ค้นคำตอบในหน้าแชตนี้",Modifier.padding(16.dp))}}}}

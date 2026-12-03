@@ -12,5 +12,6 @@ sealed interface MiraDestination {
     data object PdfImport : MiraDestination { override val route: String = "pdf-import" }
     data object Documents : MiraDestination { override val route: String = "documents" }
     data object Backup : MiraDestination { override val route: String = "backup" }
+    data object Settings : MiraDestination { override val route: String = "settings" }
 }
 
