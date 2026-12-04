@@ -25,5 +25,13 @@
   }
 
   function matchesQuery(text, query) { return searchScore(text, query) > 0; }
-  return { normalize, compact, searchScore, matchesQuery };
+  function rankKnowledge(items, query) {
+    return items.map((item, index) => {
+      const titleScore = searchScore(item.title, query);
+      const bodyScore = searchScore(item.text, query);
+      return { item, score: bodyScore + titleScore * 3, index };
+    }).filter(result => result.score > 0)
+      .sort((a, b) => b.score - a.score || a.index - b.index);
+  }
+  return { normalize, compact, searchScore, matchesQuery, rankKnowledge };
 });

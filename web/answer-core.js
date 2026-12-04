@@ -1,0 +1,26 @@
+(function (root, factory) {
+  const search = typeof module === 'object' && module.exports ? require('./search-core.js') : root.MiraSearch;
+  const api = factory(search);
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  root.MiraAnswer = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (search) {
+  const allowedSuggestions = ['ดูรายละเอียด','ดูแหล่งข้อมูลทั้งหมด','ค้นคำใกล้เคียง'];
+  function matchingSnippet(item, query) {
+    const lines = String(item.text || '').split(/\n+/).map(s => s.trim()).filter(Boolean);
+    return lines.find(line => search.matchesQuery(line, query)) || lines[0] || '';
+  }
+  function buildAnswerModel(items, query) {
+    const ranked = search.rankKnowledge(items, query);
+    if (!ranked.length) return {status:'empty',answer:'ไม่พบข้อมูลที่ตรงกัน',sources:[],suggestions:['ค้นคำใกล้เคียง']};
+    const sources = ranked.slice(0,3).map(({item}) => ({
+      itemId:item.id, type:item.type, title:item.title,
+      snippet:matchingSnippet(item, query),
+      ...(item.pageNumber == null ? {} : {pageNumber:item.pageNumber}),
+    }));
+    const suggestions = [allowedSuggestions[0]];
+    if (ranked.length > 1) suggestions.push(allowedSuggestions[1]);
+    suggestions.push(allowedSuggestions[2]);
+    return {status:'found',answer:sources[0].snippet,sources,suggestions};
+  }
+  return { buildAnswerModel };
+});
