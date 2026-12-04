@@ -6,5 +6,8 @@
   function showTyping(container,doc=document){const el=createTyping(doc);container.append(el);return el}
   function hideTyping(el){el?.remove?.()}
   function remainingTypingDelay(startedAt,now=Date.now(),minimum=650){return Math.max(0,minimum-(now-startedAt))}
-  return {renderMessage,renderSources,renderSuggestions,createTyping,showTyping,hideTyping,remainingTypingDelay};
+  function renderAnswerActions(metadata,doc=document){const wrap=doc.createElement('div');wrap.className='answer-actions';const actions=[['copy','คัดลอก'],['pin',metadata.pinId?'เลิกปักหมุด':'ปักหมุด']];if(metadata.sources?.length)actions.push(['source','ดูต้นฉบับ']);actions.forEach(([action,label])=>{const button=doc.createElement('button');button.className='answer-action';button.dataset.action=action;button.textContent=label;wrap.append(button)});return wrap}
+  function showToast(text,doc=document){const toast=doc.createElement('div');toast.className='mira-toast';toast.textContent=text;toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');doc.body.append(toast);setTimeout(()=>toast.remove?.(),1800);return toast}
+  async function copyText(text,navigatorLike=globalThis.navigator,doc=document){try{await navigatorLike.clipboard.writeText(text);return true}catch{const area=doc.createElement('textarea');area.value=text;area.setAttribute?.('readonly','');doc.body.append(area);area.select();const copied=doc.execCommand('copy');area.remove();return copied}}
+  return {renderMessage,renderSources,renderSuggestions,createTyping,showTyping,hideTyping,remainingTypingDelay,renderAnswerActions,showToast,copyText};
 });
