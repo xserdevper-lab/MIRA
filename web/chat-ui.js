@@ -5,5 +5,6 @@
   function createTyping(doc=document){const el=doc.createElement('div');el.className='message mira typing';el.setAttribute('aria-label','MIRA กำลังค้นหา');for(let i=0;i<3;i++){const dot=doc.createElement('i');el.append(dot)}return el}
   function showTyping(container,doc=document){const el=createTyping(doc);container.append(el);return el}
   function hideTyping(el){el?.remove?.()}
-  return {renderMessage,renderSources,renderSuggestions,createTyping,showTyping,hideTyping};
+  function remainingTypingDelay(startedAt,now=Date.now(),minimum=650){return Math.max(0,minimum-(now-startedAt))}
+  return {renderMessage,renderSources,renderSuggestions,createTyping,showTyping,hideTyping,remainingTypingDelay};
 });

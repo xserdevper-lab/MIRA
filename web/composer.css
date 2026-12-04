@@ -26,7 +26,7 @@ html, body { margin: 0; min-height: 100%; }
   min-height: 0;
 }
 
-.message { width: fit-content; }
+.message { width: fit-content; animation:bubble-in .22s ease-out both; }
 .message.user{background:var(--user-bubble,#e9e9ec);color:var(--user-text,#000)}
 .message.mira {
   padding: 12px 15px;
@@ -35,7 +35,7 @@ html, body { margin: 0; min-height: 100%; }
   color: var(--mira-text,#fff);
 }
 .message.mira small { color: #ffd5de; }
-.source-list{display:grid;gap:7px;max-width:86%;margin:4px 0 8px}.source-card{text-align:left;border:1px solid #e8e8e8;border-radius:14px;background:#fff;padding:11px 12px;font-family:inherit;box-shadow:0 4px 14px #0000000a}.source-card strong,.source-card span,.source-card small{display:block}.source-card span{margin:3px 0;color:#444}.source-card small{color:#888}.suggestions{display:flex;gap:6px;flex-wrap:wrap;margin:5px 0 12px}.suggestion-chip{border:1px solid #ff0034;border-radius:16px;padding:6px 10px;background:#fff;color:#ff0034;font-family:inherit}.typing{display:flex;gap:4px;width:max-content}.typing i{width:5px;height:5px;background:currentColor;border-radius:50%;animation:mira-dot .8s infinite alternate}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}@keyframes mira-dot{to{opacity:.25;transform:translateY(-2px)}}
+.source-list{display:grid;gap:7px;max-width:86%;margin:4px 0 8px;animation:rise-in .24s .05s ease-out both}.source-card{text-align:left;border:1px solid #e8e8e8;border-radius:14px;background:#fff;padding:11px 12px;font-family:inherit;box-shadow:0 4px 14px #0000000a}.source-card strong,.source-card span,.source-card small{display:block}.source-card span{margin:3px 0;color:#444}.source-card small{color:#888}.suggestions{display:flex;gap:6px;flex-wrap:wrap;margin:5px 0 12px;animation:rise-in .24s .12s ease-out both}.suggestion-chip{border:1px solid #ff0034;border-radius:16px;padding:6px 10px;background:#fff;color:#ff0034;font-family:inherit;transition:transform .18s ease,background .18s ease}.suggestion-chip:active{transform:scale(.94);background:#fff0f3}.typing{display:flex;gap:4px;width:max-content}.typing i{width:5px;height:5px;background:currentColor;border-radius:50%;animation:mira-dot .8s infinite alternate}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}@keyframes mira-dot{to{opacity:.25;transform:translateY(-2px)}}@keyframes bubble-in{from{opacity:0;transform:scale(.96) translateY(5px)}}@keyframes rise-in{from{opacity:0;transform:translateY(8px)}}
 
 .composer {
   margin: 0 12px calc(10px + env(safe-area-inset-bottom));

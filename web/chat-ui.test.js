@@ -9,4 +9,6 @@ const sources=ui.renderSources([{itemId:'n1',type:'note',title:'โน้ต',sn
 assert.equal(sources.children[0].dataset.itemId,'n1');
 const suggestions=ui.renderSuggestions(['ดูรายละเอียด','ค้นคำใกล้เคียง'],doc);assert.equal(suggestions.children.length,2);assert.equal(suggestions.children[0].dataset.suggestion,'ดูรายละเอียด');
 const typing=ui.createTyping(doc);assert.equal(typing.attributes['aria-label'],'MIRA กำลังค้นหา');assert.equal(typing.children.length,3);
+assert.equal(ui.remainingTypingDelay(1000,1200,650),450);
+assert.equal(ui.remainingTypingDelay(1000,1800,650),0);
 console.log('chat-ui tests passed');
