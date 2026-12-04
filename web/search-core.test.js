@@ -17,4 +17,7 @@ const nearby=rankKnowledge([{id:'printer',title:'เครื่องพิม�
 assert.equal(nearby[0].matchType,'nearby');
 assert.equal(rankKnowledge([{id:'phone',title:'ระบบ',text:'iphone'}],'i').length,0);
 assert.equal(rankKnowledge([{id:'phone',title:'ระบบ',text:'iphone'}],'ip').length,0);
+const longExact=rankKnowledge([{id:'long',title:'โน้ต',text:'หนึ่ง สอง สาม สี่ ห้า'}],'หนึ่ง สอง สาม สี่ ห้า');
+assert.equal(longExact[0].matchType,'exact');
+assert.notEqual(require('./search-core.js').compact('ปู'),require('./search-core.js').compact('ปู่'));
 console.log('search-core tests passed');

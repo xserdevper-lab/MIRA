@@ -13,15 +13,17 @@
   function buildAnswerModel(items, query) {
     const ranked = search.rankKnowledge(items, query);
     if (!ranked.length) return {status:'empty',answer:'ไม่พบข้อมูลที่ตรงกัน',sources:[],suggestions:['ค้นคำใกล้เคียง']};
-    const sources = ranked.slice(0,3).map(({item}) => ({
+    const selected = ranked.some(result=>result.matchType==='exact') ? ranked.filter(result=>result.matchType==='exact') : ranked;
+    const sources = selected.slice(0,3).map(({item}) => ({
       itemId:item.id, type:item.type, title:item.title,
       snippet:matchingSnippet(item, query),
       ...(item.pageNumber == null ? {} : {pageNumber:item.pageNumber}),
     }));
     const suggestions = [allowedSuggestions[0]];
-    if (ranked.length > 1) suggestions.push(allowedSuggestions[1]);
+    if (selected.length > 1) suggestions.push(allowedSuggestions[1]);
     suggestions.push(allowedSuggestions[2]);
-    return {status:'found',answer:sources[0].snippet,sources,suggestions,matchType:ranked[0].matchType};
+    const matchType=selected[0].matchType;const answer=matchType==='nearby'?`พบข้อมูลใกล้เคียง: ${sources[0].snippet}`:sources[0].snippet;
+    return {status:'found',answer,sources,suggestions,matchType};
   }
   return { buildAnswerModel };
 });

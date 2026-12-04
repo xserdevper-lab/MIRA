@@ -4,11 +4,11 @@
   root.MiraSearch = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   function normalize(value) {
-    return String(value || '').normalize('NFKC').toLocaleLowerCase('th').replace(/[^\p{L}\p{N}._:/-]+/gu, ' ').trim();
+    return String(value || '').normalize('NFKC').toLocaleLowerCase('th').replace(/[^\p{L}\p{M}\p{N}._:/-]+/gu, ' ').trim();
   }
 
   function compact(value) {
-    return normalize(value).replace(/[^\p{L}\p{N}]+/gu, '');
+    return normalize(value).replace(/[^\p{L}\p{M}\p{N}]+/gu, '');
   }
 
   function phraseMatch(text, query) {
@@ -17,7 +17,7 @@
     const words = normalize(text).split(' ').filter(Boolean).map(compact);
     for (let start = 0; start < words.length; start += 1) {
       let joined = '';
-      for (let end = start; end < Math.min(words.length, start + 4); end += 1) {
+      for (let end = start; end < words.length; end += 1) {
         joined += words[end];
         if (joined === wanted) return true;
         if (joined.length > wanted.length) break;

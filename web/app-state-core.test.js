@@ -4,4 +4,8 @@ const s={generation:0};const token=state.beginGeneration(s);assert.equal(state.i
 assert.equal(state.isRecentQuestion('ถาม ip vm','ask'),true);
 assert.equal(state.isRecentQuestion('จำไว้ว่า ip vm','ask'),false);
 assert.equal(state.isRecentQuestion('ถาม ip vm','save'),false);
+const clearState={generation:4};const submitToken=state.captureGeneration(clearState);state.invalidateGeneration(clearState);assert.equal(state.isCurrentGeneration(clearState,submitToken),false);
+assert.equal(state.modeForReplay('save'),'ask');
+assert.equal(state.pinIdForRecord('chat-1'),'pin:chat-1');
+const sourceRows=state.describeSources([{itemId:'gone',title:'เดิม',snippet:'สำเนา',type:'note'}],[]);assert.equal(sourceRows[0].available,false);assert.match(sourceRows[0].text,/ไม่อยู่แล้ว/);assert.match(sourceRows[0].text,/สำเนา/);
 console.log('app-state-core tests passed');

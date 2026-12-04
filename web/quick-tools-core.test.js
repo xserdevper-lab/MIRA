@@ -10,4 +10,5 @@ for(let i=0;i<25;i++) records=upsertRecent(records,`คำถาม ${i}`,10+i,2
 assert.equal(records.length,20);
 const pins=Array.from({length:101},(_,i)=>({id:String(i),createdAt:i}));
 assert.deepEqual(oldestIdsToPrune(pins,100),['0']);
+let thai=[];thai=upsertRecent(thai,'ปู',1);thai=upsertRecent(thai,'ปู่',2);assert.equal(thai.length,2);
 console.log('quick-tools-core tests passed');

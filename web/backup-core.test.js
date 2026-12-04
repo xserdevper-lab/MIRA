@@ -9,5 +9,6 @@ assert.deepEqual(backup.validateKnowledgeBackup({version:1,items:[items[0]]}).pi
 assert.deepEqual(backup.validateKnowledgeBackup({version:2,items:[items[0]]}).pins,[]);
 assert.throws(()=>backup.validateKnowledgeBackup({version:2,items:[{id:'x',type:'chat'}]}),/invalid/i);
 assert.throws(()=>backup.validateKnowledgeBackup({version:3,items:[items[0]],pins:[{id:'bad'}]}),/invalid/i);
+assert.throws(()=>backup.validateKnowledgeBackup({version:3,items:[items[0]],pins:[{...pins[0],sources:[null]}]}),/invalid/i);
 assert.throws(()=>backup.validateKnowledgeBackup({version:99,items:[]}),/version/i);
 console.log('backup-core tests passed');
