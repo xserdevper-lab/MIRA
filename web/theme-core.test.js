@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict');
+const theme=require('./theme-core.js');
+assert.deepEqual(theme.CHAT_PRESETS.user,['#E9E9EC','#202124','#315EFB','#13A463','#7C4DFF','#FFB000']);
+assert.deepEqual(theme.CHAT_PRESETS.mira,['#FF0034','#202124','#315EFB','#13A463','#7C4DFF','#F06D35']);
+for(const color of [...theme.CHAT_PRESETS.user,...theme.CHAT_PRESETS.mira])assert.match(theme.readableTextColor(color),/^#(?:000000|FFFFFF)$/);
+const memory={value:null,getItem(){return this.value},setItem(k,v){this.value=v}};
+assert.deepEqual(theme.loadTheme(memory),theme.DEFAULT_THEME);
+memory.value='{"user":"#BADBAD","mira":"#FF0034"}';assert.deepEqual(theme.loadTheme(memory),theme.DEFAULT_THEME);
+theme.saveTheme(memory,{user:'#202124',mira:'#315EFB'});assert.deepEqual(theme.loadTheme(memory),{user:'#202124',mira:'#315EFB'});
+const values={};theme.applyTheme({style:{setProperty:(k,v)=>values[k]=v}},{user:'#202124',mira:'#FF0034'});assert.equal(values['--user-bubble'],'#202124');assert.equal(values['--mira-bubble'],'#FF0034');
+console.log('theme-core tests passed');

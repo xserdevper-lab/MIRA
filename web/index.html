@@ -19,6 +19,7 @@
   <script src="storage.js" defer></script>
   <script src="answer-core.js" defer></script>
   <script src="chat-ui.js" defer></script>
+  <script src="theme-core.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -52,6 +53,7 @@
     <button data-action="backup">สำรองข้อมูล</button>
     <button data-action="restore">กู้คืนข้อมูล</button>
     <button data-action="settings">วิธีใช้และเกี่ยวกับ MIRA</button>
+    <button data-action="colors">สีของแชต</button>
     <button data-action="clear-chat">ล้างประวัติแชต</button>
     <button id="installButton" hidden>เพิ่ม MIRA ลงหน้าจอหลัก</button>
   </aside>
@@ -78,6 +80,7 @@
       <p><strong>วิธีติดตั้ง:</strong> เปิดเมนู Chrome แล้วเลือก “เพิ่มลงในหน้าจอหลัก”</p>
     </div>
   </dialog>
+  <dialog id="colorDialog"><div class="dialog-page"><header><h2>สีของแชต</h2><button data-close>ปิด</button></header><h3>บอลลูนของฉัน</h3><div id="userColors" class="color-swatches"></div><h3>บอลลูน MIRA</h3><div id="miraColors" class="color-swatches"></div><div class="theme-preview"><div class="message user">IPVM อยู่ที่ไหน</div><div class="message mira">พบข้อมูลที่เกี่ยวข้องค่ะ</div></div><button id="resetColors">คืนค่าเริ่มต้น</button></div></dialog>
 
   <dialog id="progressDialog"><div class="progress-card"><div class="spinner"></div><strong id="progressTitle">กำลังอ่าน PDF</strong><p id="progressText">กำลังเตรียมไฟล์...</p></div></dialog>
   <input id="pdfInput" type="file" accept="application/pdf" multiple hidden>

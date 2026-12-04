@@ -27,11 +27,12 @@ html, body { margin: 0; min-height: 100%; }
 }
 
 .message { width: fit-content; }
+.message.user{background:var(--user-bubble,#e9e9ec);color:var(--user-text,#000)}
 .message.mira {
   padding: 12px 15px;
   border-radius: 18px 18px 18px 6px;
-  background: #ff0034;
-  color: #fff;
+  background: var(--mira-bubble,#ff0034);
+  color: var(--mira-text,#fff);
 }
 .message.mira small { color: #ffd5de; }
 .source-list{display:grid;gap:7px;max-width:86%;margin:4px 0 8px}.source-card{text-align:left;border:1px solid #e8e8e8;border-radius:14px;background:#fff;padding:11px 12px;font-family:inherit;box-shadow:0 4px 14px #0000000a}.source-card strong,.source-card span,.source-card small{display:block}.source-card span{margin:3px 0;color:#444}.source-card small{color:#888}.suggestions{display:flex;gap:6px;flex-wrap:wrap;margin:5px 0 12px}.suggestion-chip{border:1px solid #ff0034;border-radius:16px;padding:6px 10px;background:#fff;color:#ff0034;font-family:inherit}.typing{display:flex;gap:4px;width:max-content}.typing i{width:5px;height:5px;background:currentColor;border-radius:50%;animation:mira-dot .8s infinite alternate}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}@keyframes mira-dot{to{opacity:.25;transform:translateY(-2px)}}
@@ -76,4 +77,5 @@ html, body { margin: 0; min-height: 100%; }
 .send-button { background: transparent; color: #ff0034; }
 .send-button svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .send-button:active, .note-button:active { transform: scale(.93); }
+.color-swatches{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 18px}.color-swatch{width:42px;height:42px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #ccc}.color-swatch.selected{box-shadow:0 0 0 3px #222}.theme-preview{padding:14px;background:#f7f7f8;border-radius:16px;margin:18px 0}.theme-preview .message{margin:7px 0}.theme-preview .user{margin-left:auto}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
