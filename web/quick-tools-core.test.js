@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict');
+const {upsertRecent,oldestIdsToPrune}=require('./quick-tools-core.js');
+let records=[];
+records=upsertRecent(records,'IP VM',1,20);
+records=upsertRecent(records,'อื่น',2,20);
+records=upsertRecent(records,'ip-vm',3,20);
+assert.equal(records.length,2);
+assert.equal(records[0].query,'ip-vm');
+for(let i=0;i<25;i++) records=upsertRecent(records,`คำถาม ${i}`,10+i,20);
+assert.equal(records.length,20);
+const pins=Array.from({length:101},(_,i)=>({id:String(i),createdAt:i}));
+assert.deepEqual(oldestIdsToPrune(pins,100),['0']);
+console.log('quick-tools-core tests passed');
