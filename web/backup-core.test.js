@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict');
+const backup=require('./backup-core.js');
+const items=[{id:'n',type:'note',title:'N',text:'T',createdAt:1},{id:'p',type:'pdf',title:'P',text:'X',createdAt:2},{id:'c',type:'chat',title:'secret',text:'history',createdAt:3}];
+const payload=backup.createKnowledgeBackup(items);
+assert.equal(payload.version,2);assert.deepEqual(payload.items.map(x=>x.id),['n','p']);assert.equal('theme' in payload,false);assert.equal('chat' in payload,false);
+assert.equal(backup.validateKnowledgeBackup(payload).items.length,2);
+assert.equal(backup.validateKnowledgeBackup({version:1,items:[items[0]]}).items[0].id,'n');
+assert.throws(()=>backup.validateKnowledgeBackup({version:2,items:[{id:'x',type:'chat'}]}),/invalid/i);
+assert.throws(()=>backup.validateKnowledgeBackup({version:99,items:[]}),/version/i);
+console.log('backup-core tests passed');
