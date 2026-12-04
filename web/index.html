@@ -18,6 +18,7 @@
   <script src="chat-core.js" defer></script>
   <script src="storage-core.js" defer></script>
   <script src="quick-tools-core.js" defer></script>
+  <script src="app-state-core.js" defer></script>
   <script src="storage.js" defer></script>
   <script src="answer-core.js" defer></script>
   <script src="chat-ui.js" defer></script>
@@ -53,6 +54,8 @@
     <button data-action="pdf">เพิ่มไฟล์ PDF</button>
     <button data-action="note">เพิ่มโน้ต</button>
     <button data-action="library">ข้อมูลที่บันทึกไว้ <span id="docCount">0</span></button>
+    <button data-action="pins">ปักหมุด <span id="pinCount">0</span></button>
+    <button data-action="recent">คำถามล่าสุด</button>
     <button data-action="backup">สำรองข้อมูล</button>
     <button data-action="restore">กู้คืนข้อมูล</button>
     <button data-action="settings">วิธีใช้และเกี่ยวกับ MIRA</button>
@@ -74,6 +77,8 @@
     <div class="dialog-page"><header><h2>ข้อมูลที่บันทึกไว้</h2><button data-close>ปิด</button></header><div id="libraryList"></div></div>
   </dialog>
   <dialog id="sourceDialog"><div class="dialog-page"><header><h2 id="sourceTitle">แหล่งข้อมูล</h2><button data-close>ปิด</button></header><div id="sourceBody"></div></div></dialog>
+  <dialog id="pinsDialog"><div class="dialog-page"><header><h2>ปักหมุด</h2><button data-close>ปิด</button></header><div id="pinsList"></div></div></dialog>
+  <dialog id="recentDialog"><div class="dialog-page"><header><h2>คำถามล่าสุด</h2><button data-close>ปิด</button></header><div id="recentList"></div><button id="clearRecent">ล้างคำถามล่าสุด</button></div></dialog>
 
   <dialog id="settingsDialog">
     <div class="dialog-page"><header><h2>เกี่ยวกับ MIRA</h2><button data-close>ปิด</button></header>
