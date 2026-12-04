@@ -17,12 +17,14 @@
   <script src="search-core.js" defer></script>
   <script src="chat-core.js" defer></script>
   <script src="storage.js" defer></script>
+  <script src="answer-core.js" defer></script>
+  <script src="chat-ui.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
   <main class="app-shell">
     <header class="topbar">
-      <span></span>
+      <div class="identity"><span class="mark">M</span><div><strong>MIRA</strong><small>พร้อมค้นข้อมูลในเครื่อง</small></div></div>
       <button id="moreButton" class="more-button" aria-label="เปิดเมนูและการตั้งค่า"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg></button>
     </header>
 
@@ -66,6 +68,7 @@
   <dialog id="libraryDialog">
     <div class="dialog-page"><header><h2>ข้อมูลที่บันทึกไว้</h2><button data-close>ปิด</button></header><div id="libraryList"></div></div>
   </dialog>
+  <dialog id="sourceDialog"><div class="dialog-page"><header><h2 id="sourceTitle">แหล่งข้อมูล</h2><button data-close>ปิด</button></header><div id="sourceBody"></div></div></dialog>
 
   <dialog id="settingsDialog">
     <div class="dialog-page"><header><h2>เกี่ยวกับ MIRA</h2><button data-close>ปิด</button></header>
