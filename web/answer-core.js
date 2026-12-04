@@ -7,7 +7,8 @@
   const allowedSuggestions = ['ดูรายละเอียด','ดูแหล่งข้อมูลทั้งหมด','ค้นคำใกล้เคียง'];
   function matchingSnippet(item, query) {
     const lines = String(item.text || '').split(/\n+/).map(s => s.trim()).filter(Boolean);
-    return lines.find(line => search.matchesQuery(line, query)) || lines[0] || '';
+    return lines.map((line,index)=>({line,index,exact:search.phraseMatch(line,query),score:search.searchScore(line,query)}))
+      .filter(entry=>entry.score>0).sort((a,b)=>Number(b.exact)-Number(a.exact)||b.score-a.score||a.index-b.index)[0]?.line || lines[0] || '';
   }
   function buildAnswerModel(items, query) {
     const ranked = search.rankKnowledge(items, query);
@@ -20,7 +21,7 @@
     const suggestions = [allowedSuggestions[0]];
     if (ranked.length > 1) suggestions.push(allowedSuggestions[1]);
     suggestions.push(allowedSuggestions[2]);
-    return {status:'found',answer:sources[0].snippet,sources,suggestions};
+    return {status:'found',answer:sources[0].snippet,sources,suggestions,matchType:ranked[0].matchType};
   }
   return { buildAnswerModel };
 });

@@ -10,4 +10,11 @@ const ranked = rankKnowledge([
   {id:'phrase',title:'IP VM',text:'ตำแหน่งหลัก'},
 ], 'ipvm');
 assert.equal(ranked[0].item.id, 'phrase');
+const exactFirst=rankKnowledge([{id:'partial',title:'IP VM overview',text:'IP printer 10.0.0.2 VM host'},{id:'exact',title:'ระบบ',text:'ip vm 10.1.1.1'}],'ip vm');
+assert.equal(exactFirst[0].item.id,'exact');
+assert.equal(exactFirst[0].matchType,'exact');
+const nearby=rankKnowledge([{id:'printer',title:'เครื่องพิมพ์',text:'printer ห้องยา'}],'print');
+assert.equal(nearby[0].matchType,'nearby');
+assert.equal(rankKnowledge([{id:'phone',title:'ระบบ',text:'iphone'}],'i').length,0);
+assert.equal(rankKnowledge([{id:'phone',title:'ระบบ',text:'iphone'}],'ip').length,0);
 console.log('search-core tests passed');

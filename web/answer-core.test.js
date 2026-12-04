@@ -10,10 +10,13 @@ const items = [
 
 const found = buildAnswerModel(items, 'ipvm');
 assert.equal(found.status, 'found');
+assert.equal(found.matchType, 'exact');
 assert.equal(found.sources[0].itemId, 'a');
 assert.match(found.answer, /ห้อง Server ชั้น 2/);
 assert.equal(found.sources.every(s => items.find(i => i.id === s.itemId).text.includes(s.snippet)), true);
 assert.equal(found.suggestions.every(s => ['ดูรายละเอียด','ดูแหล่งข้อมูลทั้งหมด','ค้นคำใกล้เคียง'].includes(s)), true);
+const excerpt=buildAnswerModel([{id:'x',type:'note',title:'ระบบ',text:'IP printer is 10.0.0.2\nip vm 10.1.1.1'}],'ipvm');
+assert.equal(excerpt.answer,'ip vm 10.1.1.1');
 
 const many = buildAnswerModel([...items, {id:'e',type:'note',title:'IP VM 3',text:'IPVM จุดสาม'}], 'ip vm');
 assert.equal(many.sources.length, 3);
