@@ -1,4 +1,4 @@
-const $=s=>document.querySelector(s);let installPrompt;let composerMode='ask';let chatTheme=MiraTheme.loadTheme(localStorage);const appState={generation:0};MiraTheme.applyTheme(document.documentElement,chatTheme);
+const $=s=>document.querySelector(s);let installPrompt;let composerMode='ask';let chatTheme=MiraTheme.loadTheme(localStorage);const appState={generation:0};MiraViewport.bindViewportHeight(window,document.documentElement);MiraTheme.applyTheme(document.documentElement,chatTheme);
 const allItems=()=>MiraStorage.listItems();const put=item=>MiraStorage.putItem(item);
 async function refreshCount(){$('#docCount').textContent=(await allItems()).length}
 function toggleDrawer(open){$('#drawer').classList.toggle('open',open);$('#drawer').setAttribute('aria-hidden',String(!open));$('#scrim').hidden=!open}
