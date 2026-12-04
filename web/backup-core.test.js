@@ -1,10 +1,13 @@
 const assert=require('node:assert/strict');
 const backup=require('./backup-core.js');
 const items=[{id:'n',type:'note',title:'N',text:'T',createdAt:1},{id:'p',type:'pdf',title:'P',text:'X',createdAt:2},{id:'c',type:'chat',title:'secret',text:'history',createdAt:3}];
-const payload=backup.createKnowledgeBackup(items);
-assert.equal(payload.version,2);assert.deepEqual(payload.items.map(x=>x.id),['n','p']);assert.equal('theme' in payload,false);assert.equal('chat' in payload,false);
-assert.equal(backup.validateKnowledgeBackup(payload).items.length,2);
-assert.equal(backup.validateKnowledgeBackup({version:1,items:[items[0]]}).items[0].id,'n');
+const pins=[{id:'pin',answer:'10.0.0.1',query:'ip vm',sources:[{itemId:'n',title:'N',snippet:'10.0.0.1',type:'note'}],createdAt:4}];
+const payload=backup.createKnowledgeBackup(items,pins);
+assert.equal(payload.version,3);assert.deepEqual(payload.items.map(x=>x.id),['n','p']);assert.deepEqual(payload.pins.map(x=>x.id),['pin']);assert.equal('recentQuestions' in payload,false);assert.equal('theme' in payload,false);assert.equal('chat' in payload,false);
+assert.equal(backup.validateKnowledgeBackup(payload).pins.length,1);
+assert.deepEqual(backup.validateKnowledgeBackup({version:1,items:[items[0]]}).pins,[]);
+assert.deepEqual(backup.validateKnowledgeBackup({version:2,items:[items[0]]}).pins,[]);
 assert.throws(()=>backup.validateKnowledgeBackup({version:2,items:[{id:'x',type:'chat'}]}),/invalid/i);
+assert.throws(()=>backup.validateKnowledgeBackup({version:3,items:[items[0]],pins:[{id:'bad'}]}),/invalid/i);
 assert.throws(()=>backup.validateKnowledgeBackup({version:99,items:[]}),/version/i);
 console.log('backup-core tests passed');
