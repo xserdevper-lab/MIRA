@@ -7,3 +7,4 @@ for(const label of ['เปิดเมนูและการตั้งค�
 assert.match(html,/id="pageTitle"[^>]*>แชต</);assert.match(html,/aria-label="แถบนำทางด้านบน"/);assert.match(uiJs,/className='m2-nav'/);assert.match(uiJs,/หน้าหลัก/);assert.match(uiJs,/แชต/);assert.doesNotMatch(html,/class="(?:status-bar|device-frame)"/);assert.match(css,/@supports\s*\(\(backdrop-filter:/);
 for(const id of ['pinsDialog','pinsList','recentDialog','recentList','pinCount'])assert.match(html,new RegExp(`id="${id}"`));
 assert.match(html,/manifest\.webmanifest/);console.log('app smoke tests passed');
+assert.match(css,/\.composer\{[^}]*min-height:\s*60px[^}]*backdrop-filter/s);assert.match(css,/\.message\.user\{[^}]*--bubble/s);assert.match(css,/overflow-wrap:\s*anywhere/);

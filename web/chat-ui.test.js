@@ -13,6 +13,7 @@ const typing=ui.createTyping(doc);assert.equal(typing.attributes['aria-label'],'
 assert.equal(ui.remainingTypingDelay(1000,1200,650),450);
 assert.equal(ui.remainingTypingDelay(1000,1800,650),0);
 const actions=ui.renderAnswerActions({sources:[{itemId:'n1'}]},doc);assert.deepEqual(actions.children.map(x=>x.dataset.action),['copy','pin','source']);
+assert.equal(sources.children[0].tagName,'button');assert.equal(actions.children[0].tagName,'button');assert.match(typing.className,/typing/);
 const noSource=ui.renderAnswerActions({sources:[]},doc);assert.deepEqual(noSource.children.map(x=>x.dataset.action),['copy','pin']);
 const toast=ui.showToast('คัดลอกแล้วค่ะ',{...doc,body:{append(){}}});assert.equal(toast.attributes.role,'status');assert.equal(toast.attributes['aria-live'],'polite');
 (async()=>{let copied='';assert.equal(await ui.copyText('คำตอบ',{clipboard:{writeText:async text=>{copied=text}}},doc),true);assert.equal(copied,'คำตอบ');let fallback=false;const area=new El('textarea');area.select=()=>{};area.remove=()=>{};const fallbackDoc={createElement:()=>area,body:{append(){}},execCommand:cmd=>{fallback=cmd==='copy';return true}};assert.equal(await ui.copyText('สำรอง',{clipboard:{writeText:async()=>{throw Error('denied')}}},fallbackDoc),true);assert.equal(fallback,true);console.log('chat-ui tests passed')})().catch(e=>{console.error(e);process.exit(1)});
