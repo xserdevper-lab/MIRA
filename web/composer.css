@@ -144,3 +144,5 @@ dialog[data-sheet]{border:0;background:var(--ios-surface);color:var(--ios-label)
 @media(min-width:700px){dialog[data-sheet]{width:min(560px,calc(100% - 40px));border-radius:22px}dialog[data-sheet]::before{display:none}}
 @media(prefers-color-scheme:dark){dialog[data-sheet]::backdrop{background:rgba(0,0,0,.62)}.note-preview,.library-image,.message-image{background:#111}}
 .drawer,.drawer>button{background:var(--ios-surface);color:var(--ios-label);border-color:var(--ios-separator)}dialog[data-sheet] button{background:var(--ios-surface-2);color:var(--ios-label);border-color:var(--ios-separator)}dialog[data-sheet] button.primary{background:var(--ios-tint);color:#fff}
+.app-shell,.m2-panel,.m2-panel>button{min-width:0;max-width:100%}
+.app-shell>*{min-width:0;max-width:100%}.topbar,.messages,.composer{width:auto}.composer input{min-width:0}

@@ -14,7 +14,7 @@ panel.append(button('AI Assistant · Local',()=>ask('')),button('SQL Assistant',
 const shell=document.querySelector('.app-shell');
 const nav=el('nav');nav.className='m2-nav';nav.setAttribute('aria-label','เมนูหลัก');
 const dash=button('หน้าหลัก',()=>showPage('dashboard')),chat=button('แชต',()=>showPage('chat'));
-nav.append(dash,chat);shell.append(nav);document.querySelector('.topbar').after(panel);
+nav.append(dash,chat);document.querySelector('.topbar').after(panel);
 function showPage(page){const isChat=page==='chat';shell.dataset.page=page;panel.hidden=isChat;document.querySelector('#messages').hidden=!isChat;document.querySelector('#chatForm').hidden=!isChat;document.querySelector('#pageTitle').textContent=isChat?'แชต':'MIRA';dash.setAttribute('aria-current',isChat?'false':'page');chat.setAttribute('aria-current',isChat?'page':'false');if(!isChat)refresh();}
-showPage('dashboard');refresh();new MutationObserver(refresh).observe(document.querySelector('#docCount'),{childList:true});
+showPage('chat');refresh();new MutationObserver(refresh).observe(document.querySelector('#docCount'),{childList:true});
 })();
