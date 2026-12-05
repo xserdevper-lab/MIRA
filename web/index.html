@@ -70,7 +70,9 @@
     <form id="noteForm" method="dialog">
       <h2>เพิ่มโน้ต</h2>
       <input id="noteTitle" placeholder="หัวข้อ" required>
-      <textarea id="noteBody" placeholder="รายละเอียด" required></textarea>
+      <textarea id="noteBody" placeholder="รายละเอียด"></textarea>
+      <label class="image-picker">เพิ่มรูปภาพ<input id="noteImage" type="file" accept="image/*" hidden></label>
+      <img id="notePreview" class="note-preview" alt="ตัวอย่างรูปที่แนบ" hidden>
       <div class="dialog-actions"><button value="cancel">ยกเลิก</button><button class="primary" value="default">บันทึก</button></div>
     </form>
   </dialog>
