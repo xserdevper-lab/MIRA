@@ -5,7 +5,7 @@ const button=(text,fn)=>{const b=el('button',text);b.type='button';b.onclick=fn;
 const panel=el('section');panel.className='m2-panel';panel.setAttribute('aria-label','หน้าหลัก');const stats=el('p');panel.append(el('h1','MIRA'),el('strong','ผู้ช่วยส่วนตัวของคุณ'),stats);
 const refresh=async()=>{try{const items=await MiraStorage.listItems();stats.textContent=items.length+' รายการในคลังความรู้';}catch{stats.textContent='ไม่สามารถโหลดจำนวนข้อมูล';}};
 const dialog=el('dialog');dialog.dataset.sheet='';const body=el('div');body.className='dialog-page';dialog.append(body);document.body.append(dialog);
-function open(title){body.replaceChildren(el('h2',title),button('ปิด',()=>dialog.close()));dialog.showModal();}
+function open(title){const heading=el('h2',title);heading.id='workspaceDialogTitle';dialog.setAttribute('aria-labelledby',heading.id);body.replaceChildren(heading,button('ปิด',()=>dialog.close()));dialog.showModal();}
 function field(label){const l=el('label',label);const i=el('input');l.append(i);body.append(l);return i;}
 function output(){const p=el('pre');p.className='m2-output';body.append(p);return p;}
 function save(title,text){return MiraStorage.putItem({id:crypto.randomUUID(),type:'note',title,text,createdAt:Date.now()}).then(()=>{refresh();refreshCount();});}
