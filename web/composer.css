@@ -1,10 +1,9 @@
-html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; overscroll-behavior: none; }
+html, body { margin: 0; width: 100%; min-height: 100%; overflow-x: hidden; overscroll-behavior-x: none; }
 
 .app-shell {
   width: 100%;
-  height: var(--app-height, 100dvh);
-  min-height: 0;
-  overflow: hidden;
+  min-height: var(--app-height, 100dvh);
+  overflow: visible;
   grid-template-rows: auto minmax(0, 1fr) auto;
 }
 
@@ -63,7 +62,7 @@ html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; overscroll-
   padding: 0 15px;
   background: #f7f7f8;
   color: #181818;
-  font: 400 16px "Kanit", sans-serif;
+  font: 400 16px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
   outline: 0;
 }
 
@@ -85,7 +84,7 @@ html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; overscroll-
 .send-button { background: transparent; color: #ff0034; }
 .send-button svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .send-button:active, .note-button:active { transform: scale(.93); }
-.answer-actions{display:flex;gap:7px;flex-wrap:wrap;margin:2px 0 12px}.answer-action{min-height:44px;padding:0 13px;border:1px solid #ff0034;border-radius:22px;background:#fff;color:#ff0034;font:400 13px "Kanit",sans-serif}.answer-action:active{transform:scale(.94);background:#fff0f3}.mira-toast{position:fixed;z-index:40;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:9px 14px;border-radius:18px;background:#222;color:#fff;font-size:13px;box-shadow:0 6px 20px #0003;animation:rise-in .22s ease-out both}
+.answer-actions{display:flex;gap:7px;flex-wrap:wrap;margin:2px 0 12px}.answer-action{min-height:44px;padding:0 13px;border:1px solid #ff0034;border-radius:22px;background:#fff;color:#ff0034;font:400 13px "SF Pro Text","Helvetica Neue",system-ui,sans-serif}.answer-action:active{transform:scale(.94);background:#fff0f3}.mira-toast{position:fixed;z-index:40;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:9px 14px;border-radius:18px;background:#222;color:#fff;font-size:13px;box-shadow:0 6px 20px #0003;animation:rise-in .22s ease-out both}
 .quick-card{display:block;width:100%;text-align:left;margin:8px 0;font-family:inherit;cursor:pointer}
 .pin-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}.pin-remove{min-height:44px;border:0;background:transparent;color:#ff0034;font-family:inherit}
 .drawer{overflow-y:auto;-webkit-overflow-scrolling:touch}.dialog-page,dialog form{max-height:min(82vh,calc(var(--app-height,100dvh) - 32px));overflow-y:auto;-webkit-overflow-scrolling:touch}
@@ -94,7 +93,7 @@ html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; overscroll-
 
 /* Minimal interface: shared visual system, preserve selected chat colors */
 :root{--accent:#245bc7;--ink:#202124;--muted:#626974;--surface:#f5f6f8;--line:#e3e6eb}
-.app-shell{max-width:980px;overflow:hidden;grid-template-rows:auto auto minmax(0,1fr) auto}
+.app-shell{max-width:980px;overflow:visible;grid-template-rows:auto auto minmax(0,1fr) auto}
 .topbar{background:#fff;border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 24px 10px;text-align:left}
 .identity{gap:12px}.identity .mark{border-radius:12px;width:40px;height:40px;background:var(--ink)}.identity small{font-size:12px;color:var(--muted)}
 .more-button{border-radius:12px;background:var(--surface)}
@@ -115,3 +114,10 @@ dialog{max-height:calc(100dvh - 32px);overflow:auto;border:1px solid var(--line)
 .app-shell[data-page]{grid-template-rows:auto minmax(0,1fr) auto auto}.app-shell[data-page="dashboard"]{grid-template-rows:auto minmax(0,1fr) auto}.app-shell [hidden]{display:none!important}.app-shell[data-page="dashboard"] .m2-panel{align-content:start;align-items:stretch;max-height:none;overflow:auto;border:0;padding:24px;gap:12px}.app-shell[data-page="dashboard"] .m2-panel strong{font-size:24px}.app-shell[data-page="dashboard"] .m2-panel p{padding:16px;background:var(--surface);border-radius:16px;margin-bottom:8px}.app-shell[data-page="dashboard"] .m2-panel button{min-height:92px;padding:16px;border-radius:18px}.m2-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 16px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff}.m2-nav button{min-height:44px;border:0;border-radius:12px;background:transparent;color:var(--muted);font:inherit;cursor:pointer}.m2-nav button[aria-current="page"]{background:var(--surface);color:var(--ink);font-weight:600}.app-shell[data-page="chat"] .composer{margin-bottom:8px}
 
 .image-picker{display:inline-flex;margin-top:8px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);cursor:pointer}.note-preview,.library-image,.message-image{display:block;width:100%;max-height:280px;margin-top:12px;border-radius:14px;object-fit:contain;background:var(--surface)}.message-image{max-width:360px}
+
+/* iOS system foundation */
+:root{color-scheme:light dark;--ios-canvas:#f2f2f7;--ios-surface:#fff;--ios-surface-2:#f2f2f7;--ios-label:#000;--ios-secondary:#636366;--ios-separator:#c6c6c8;--ios-tint:#ff0034;--ios-glass:rgba(249,249,249,.72);--ios-glass-solid:#f7f7f8;--ios-radius:16px;--ios-motion:220ms cubic-bezier(.2,.8,.2,1);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;font-size:17px;background:var(--ios-canvas);color:var(--ios-label)}
+body{min-height:100%;background:var(--ios-canvas);color:var(--ios-label);font-family:inherit;font-size:1rem;-webkit-font-smoothing:antialiased}.app-shell{min-height:100dvh;height:auto;background:var(--ios-canvas);color:var(--ios-label)}button,input,textarea,select{font:inherit}.messages{overflow:visible}
+@media(prefers-color-scheme:dark){:root{--ios-canvas:#000;--ios-surface:#1c1c1e;--ios-surface-2:#2c2c2e;--ios-label:#fff;--ios-secondary:#aeaeb2;--ios-separator:#38383a;--ios-glass:rgba(28,28,30,.72);--ios-glass-solid:#1c1c1e}body,.app-shell{background:var(--ios-canvas);color:var(--ios-label)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-transparency:reduce){:root{--ios-glass:var(--ios-glass-solid)}}
