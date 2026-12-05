@@ -63,9 +63,9 @@
     <button id="installButton" hidden>เพิ่ม MIRA ลงหน้าจอหลัก</button>
   </aside>
 
-  <dialog id="noteDialog">
+  <dialog id="noteDialog" data-sheet aria-labelledby="noteDialogTitle">
     <form id="noteForm" method="dialog">
-      <h2>เพิ่มโน้ต</h2>
+      <h2 id="noteDialogTitle">เพิ่มโน้ต</h2>
       <input id="noteTitle" placeholder="หัวข้อ" required>
       <textarea id="noteBody" placeholder="รายละเอียด"></textarea>
       <label class="image-picker">เพิ่มรูปภาพ<input id="noteImage" type="file" accept="image/*" hidden></label>
@@ -74,14 +74,14 @@
     </form>
   </dialog>
 
-  <dialog id="libraryDialog">
+  <dialog id="libraryDialog" data-sheet>
     <div class="dialog-page"><header><h2>ข้อมูลที่บันทึกไว้</h2><button data-close>ปิด</button></header><div id="libraryList"></div></div>
   </dialog>
-  <dialog id="sourceDialog"><div class="dialog-page"><header><h2 id="sourceTitle">แหล่งข้อมูล</h2><button data-close>ปิด</button></header><div id="sourceBody"></div></div></dialog>
-  <dialog id="pinsDialog"><div class="dialog-page"><header><h2>ปักหมุด</h2><button data-close>ปิด</button></header><div id="pinsList"></div></div></dialog>
-  <dialog id="recentDialog"><div class="dialog-page"><header><h2>คำถามล่าสุด</h2><button data-close>ปิด</button></header><div id="recentList"></div><button id="clearRecent">ล้างคำถามล่าสุด</button></div></dialog>
+  <dialog id="sourceDialog" data-sheet><div class="dialog-page"><header><h2 id="sourceTitle">แหล่งข้อมูล</h2><button data-close>ปิด</button></header><div id="sourceBody"></div></div></dialog>
+  <dialog id="pinsDialog" data-sheet><div class="dialog-page"><header><h2>ปักหมุด</h2><button data-close>ปิด</button></header><div id="pinsList"></div></div></dialog>
+  <dialog id="recentDialog" data-sheet><div class="dialog-page"><header><h2>คำถามล่าสุด</h2><button data-close>ปิด</button></header><div id="recentList"></div><button id="clearRecent">ล้างคำถามล่าสุด</button></div></dialog>
 
-  <dialog id="settingsDialog">
+  <dialog id="settingsDialog" data-sheet>
     <div class="dialog-page"><header><h2>เกี่ยวกับ MIRA</h2><button data-close>ปิด</button></header>
       <p>MIRA ค้นหาคำตอบจาก PDF และโน้ตของคุณ ข้อมูลถูกเก็บในเบราว์เซอร์ของอุปกรณ์นี้</p>
       <p><strong>บันทึกผ่านแชต:</strong> พิมพ์ “จำไว้ว่า” ตามด้วยข้อมูล เช่น “จำไว้ว่า เครื่องพิมพ์ห้องยาใช้ IP 10.0.0.20”</p>
@@ -89,9 +89,9 @@
       <p><strong>วิธีติดตั้ง:</strong> เปิดเมนู Chrome แล้วเลือก “เพิ่มลงในหน้าจอหลัก”</p>
     </div>
   </dialog>
-  <dialog id="colorDialog"><div class="dialog-page"><header><h2>สีของแชต</h2><button data-close>ปิด</button></header><h3>บอลลูนของฉัน</h3><div id="userColors" class="color-swatches"></div><h3>บอลลูน MIRA</h3><div id="miraColors" class="color-swatches"></div><div class="theme-preview"><div class="message user">IPVM อยู่ที่ไหน</div><div class="message mira">พบข้อมูลที่เกี่ยวข้องค่ะ</div></div><button id="resetColors">คืนค่าเริ่มต้น</button></div></dialog>
+  <dialog id="colorDialog" data-sheet><div class="dialog-page"><header><h2>สีของแชต</h2><button data-close>ปิด</button></header><h3>บอลลูนของฉัน</h3><div id="userColors" class="color-swatches"></div><h3>บอลลูน MIRA</h3><div id="miraColors" class="color-swatches"></div><div class="theme-preview"><div class="message user">IPVM อยู่ที่ไหน</div><div class="message mira">พบข้อมูลที่เกี่ยวข้องค่ะ</div></div><button id="resetColors">คืนค่าเริ่มต้น</button></div></dialog>
 
-  <dialog id="progressDialog"><div class="progress-card"><div class="spinner"></div><strong id="progressTitle">กำลังอ่าน PDF</strong><p id="progressText">กำลังเตรียมไฟล์...</p></div></dialog>
+  <dialog id="progressDialog" data-sheet><div class="progress-card"><div class="spinner"></div><strong id="progressTitle">กำลังอ่าน PDF</strong><p id="progressText">กำลังเตรียมไฟล์...</p></div></dialog>
   <input id="pdfInput" type="file" accept="application/pdf" multiple hidden>
   <input id="restoreInput" type="file" accept="application/json" hidden>
 </body>

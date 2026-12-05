@@ -8,3 +8,4 @@ assert.match(html,/id="pageTitle"[^>]*>แชต</);assert.match(html,/aria-labe
 for(const id of ['pinsDialog','pinsList','recentDialog','recentList','pinCount'])assert.match(html,new RegExp(`id="${id}"`));
 assert.match(html,/manifest\.webmanifest/);console.log('app smoke tests passed');
 assert.match(css,/\.composer\{[^}]*min-height:\s*60px[^}]*backdrop-filter/s);assert.match(css,/\.message\.user\{[^}]*--bubble/s);assert.match(css,/overflow-wrap:\s*anywhere/);
+assert.match(html,/id="noteDialog" data-sheet/);assert.match(html,/id="libraryDialog" data-sheet/);assert.match(css,/dialog\[data-sheet\]::before/);assert.match(css,/:focus-visible/);assert.match(css,/\.note-preview[^}]*object-fit:\s*contain/);assert.match(css,/min-height:\s*44px/);

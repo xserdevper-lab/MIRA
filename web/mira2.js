@@ -4,7 +4,7 @@ const el=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=
 const button=(text,fn)=>{const b=el('button',text);b.type='button';b.onclick=fn;return b};
 const panel=el('section');panel.className='m2-panel';panel.setAttribute('aria-label','หน้าหลัก');const stats=el('p');panel.append(el('h1','MIRA'),el('strong','ผู้ช่วยส่วนตัวของคุณ'),stats);
 const refresh=async()=>{try{const items=await MiraStorage.listItems();stats.textContent=items.length+' รายการในคลังความรู้';}catch{stats.textContent='ไม่สามารถโหลดจำนวนข้อมูล';}};
-const dialog=el('dialog');const body=el('div');body.className='dialog-page';dialog.append(body);document.body.append(dialog);
+const dialog=el('dialog');dialog.dataset.sheet='';const body=el('div');body.className='dialog-page';dialog.append(body);document.body.append(dialog);
 function open(title){body.replaceChildren(el('h2',title),button('ปิด',()=>dialog.close()));dialog.showModal();}
 function field(label){const l=el('label',label);const i=el('input');l.append(i);body.append(l);return i;}
 function output(){const p=el('pre');p.className='m2-output';body.append(p);return p;}
