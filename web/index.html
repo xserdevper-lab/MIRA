@@ -74,9 +74,8 @@
     </form>
   </dialog>
 
-  <dialog id="libraryDialog" data-sheet>
-    <div class="dialog-page"><header><h2>ข้อมูลที่บันทึกไว้</h2><button data-close>ปิด</button></header><div id="libraryList"></div></div>
-  </dialog>
+  <dialog id="libraryDialog" class="notes-screen"><div class="notes-page"><header class="notes-top"><button data-close aria-label="ย้อนกลับ">‹ เมนู</button><button id="notesMenu" aria-label="กลับเมนู" data-close>•••</button></header><h2>Notes</h2><div id="libraryList"></div><footer class="notes-footer"><span>คลังความรู้</span><button id="notesAdd" aria-label="เพิ่มโน้ต">＋</button></footer></div></dialog>
+  <dialog id="notesDetail" data-sheet><div class="dialog-page"><header><h2 id="notesDetailTitle"></h2><button data-close>ปิด</button></header><div id="notesDetailBody"></div><img id="notesDetailImage" class="library-image" hidden alt="รูปแนบโน้ต"></div></dialog>
   <dialog id="sourceDialog" data-sheet><div class="dialog-page"><header><h2 id="sourceTitle">แหล่งข้อมูล</h2><button data-close>ปิด</button></header><div id="sourceBody"></div></div></dialog>
   <dialog id="pinsDialog" data-sheet><div class="dialog-page"><header><h2>ปักหมุด</h2><button data-close>ปิด</button></header><div id="pinsList"></div></div></dialog>
   <dialog id="recentDialog" data-sheet><div class="dialog-page"><header><h2>คำถามล่าสุด</h2><button data-close>ปิด</button></header><div id="recentList"></div><button id="clearRecent">ล้างคำถามล่าสุด</button></div></dialog>
